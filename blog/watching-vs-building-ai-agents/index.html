@@ -50,6 +50,8 @@
     font-weight: 300;
     line-height: 1.6;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   /* NAV */
@@ -59,7 +61,9 @@
     z-index: 200;
     border-top: 2px solid var(--crimson);
     border-bottom: 1px solid var(--border);
-    background: var(--black);
+    background: rgba(10, 10, 10, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     padding: 0 48px;
     height: 60px;
     display: flex;
@@ -108,7 +112,7 @@
     background: var(--crimson);
     padding: 10px 22px;
     text-decoration: none;
-    transition: opacity 0.15s;
+    transition: opacity 0.15s, transform 0.15s, border-color 0.15s, background-color 0.15s;
   }
 
   .nav-cta:hover { opacity: 0.85; }
@@ -161,7 +165,7 @@
   /* ARTICLE */
   .article-header {
     margin-top: 60px;
-    padding: 88px 48px 48px;
+    padding: 96px 48px 56px;
     border-top: 2px solid var(--crimson);
     border-bottom: 1px solid var(--border);
     max-width: 820px;
@@ -192,7 +196,7 @@
   article h1 {
     font-family: 'Barlow Condensed', 'Montserrat', sans-serif;
     font-weight: 700;
-    font-size: clamp(32px, 4vw, 52px);
+    font-size: clamp(36px, 4.5vw, 60px);
     line-height: 1.05;
     letter-spacing: 0.01em;
     text-transform: uppercase;
@@ -206,7 +210,7 @@
   }
 
   .article-body p {
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 300;
     color: var(--body);
     line-height: 1.8;
@@ -322,12 +326,12 @@
     text-transform: uppercase;
     color: var(--white);
     background: var(--crimson);
-    padding: 14px 32px;
+    padding: 16px 36px;
     text-decoration: none;
-    transition: opacity 0.15s;
+    transition: opacity 0.15s, transform 0.15s, border-color 0.15s, background-color 0.15s;
   }
 
-  .btn-primary:hover { opacity: 0.85; }
+  .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
 
   /* FOOTER */
   footer {
@@ -394,6 +398,9 @@
     .article-cta { padding: 48px 24px; }
     footer { flex-direction: column; gap: 20px; text-align: center; }
   }
+
+  :focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; }
+  ::selection { background: var(--crimson); color: var(--white); }
 </style>
 <script type="application/ld+json">
 {

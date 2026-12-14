@@ -47,6 +47,8 @@
     font-weight: 300;
     line-height: 1.6;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   /* NAV */
@@ -56,7 +58,9 @@
     z-index: 200;
     border-top: 2px solid var(--crimson);
     border-bottom: 1px solid var(--border);
-    background: var(--black);
+    background: rgba(10, 10, 10, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     padding: 0 48px;
     height: 60px;
     display: flex;
@@ -105,7 +109,7 @@
     background: var(--crimson);
     padding: 10px 22px;
     text-decoration: none;
-    transition: opacity 0.15s;
+    transition: opacity 0.15s, transform 0.15s, border-color 0.15s, background-color 0.15s;
   }
 
   .nav-cta:hover { opacity: 0.85; }
@@ -162,7 +166,7 @@
   .template-hero {
     margin-top: 60px;
     border-top: 2px solid var(--crimson);
-    padding: 88px 48px 64px;
+    padding: 96px 48px 72px;
     max-width: 720px;
     margin-left: auto;
     margin-right: auto;
@@ -181,7 +185,7 @@
   .template-hero h1 {
     font-family: 'Barlow Condensed', 'Montserrat', sans-serif;
     font-weight: 700;
-    font-size: clamp(36px, 4vw, 56px);
+    font-size: clamp(40px, 4.5vw, 64px);
     line-height: 1.05;
     letter-spacing: 0.01em;
     text-transform: uppercase;
@@ -204,7 +208,7 @@
   /* WHAT YOU GET */
   .what-section {
     border-top: 2px solid var(--crimson);
-    padding: 64px 48px;
+    padding: 80px 48px;
     max-width: 720px;
     margin: 0 auto;
   }
@@ -248,7 +252,7 @@
   /* FORM SECTION */
   .form-section {
     border-top: 2px solid var(--crimson);
-    padding: 64px 48px;
+    padding: 80px 48px;
     max-width: 720px;
     margin: 0 auto;
   }
@@ -285,7 +289,7 @@
   .form-input {
     display: block;
     width: 100%;
-    background: transparent;
+    background: #111111;
     border: 1px solid var(--border);
     color: var(--white);
     font-family: 'DM Sans', sans-serif;
@@ -310,13 +314,13 @@
     color: var(--white);
     background: var(--crimson);
     border: none;
-    padding: 14px 32px;
+    padding: 16px 36px;
     cursor: pointer;
-    transition: opacity 0.15s;
+    transition: opacity 0.15s, transform 0.15s, border-color 0.15s, background-color 0.15s;
     width: 100%;
   }
 
-  .form-submit:hover { opacity: 0.85; }
+  .form-submit:hover { opacity: 0.92; transform: translateY(-1px); }
 
   .form-note {
     font-size: 11px;
@@ -328,7 +332,7 @@
   .cta-section {
     border-top: 2px solid var(--crimson);
     border-bottom: 1px solid var(--border);
-    padding: 64px 48px;
+    padding: 80px 48px;
     text-align: center;
     max-width: 720px;
     margin: 0 auto;
@@ -372,12 +376,12 @@
     text-transform: uppercase;
     color: var(--white);
     background: var(--crimson);
-    padding: 14px 32px;
+    padding: 16px 36px;
     text-decoration: none;
-    transition: opacity 0.15s;
+    transition: opacity 0.15s, transform 0.15s, border-color 0.15s, background-color 0.15s;
   }
 
-  .btn-primary:hover { opacity: 0.85; }
+  .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
 
   /* FOOTER */
   footer {
@@ -448,6 +452,9 @@
     .cta-section { padding: 48px 24px; }
     footer { flex-direction: column; gap: 20px; text-align: center; }
   }
+
+  :focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; }
+  ::selection { background: var(--crimson); color: var(--white); }
 </style>
 <link rel="alternate" type="application/rss+xml" title="Steven Garcia Blog" href="https://stevengarcia.me/blog/feed.xml">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7702788696394849" crossorigin="anonymous"></script>
@@ -498,13 +505,16 @@
 <!-- FORM -->
 <div class="form-section" id="get-template">
   <h2>Get the Template</h2>
-  <p class="form-sub">Drop your email and I'll send it over. No drip sequence. No pitch deck. Just the template.</p>
+  <p class="form-sub">Drop your email and the download opens right here. No drip sequence. No pitch deck. Just the template.</p>
   <label class="form-label" for="fname">First Name</label>
   <input class="form-input" type="text" id="fname" placeholder="Steven">
   <label class="form-label" for="femail">Email Address</label>
   <input class="form-input" type="email" id="femail" placeholder="you@example.com">
   <button class="form-submit" onclick="submitTemplate(event)">Send Me the Template</button>
   <p class="form-note" id="form-status">No spam. Unsubscribe anytime.</p>
+  <div id="download-wrap" style="display:none;margin-top:20px;">
+    <a class="form-submit" href="/template/morning-report-template.pdf" download style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;">Download the Template</a>
+  </div>
 </div>
 
 <!-- FOOTER -->
@@ -549,8 +559,9 @@ function submitTemplate(e) {
   })
   .then(r => {
     if (r.ok || r.status === 201) {
-      status.textContent = "You're on the list. The template is on its way.";
+      status.textContent = "You're in. Your copy is ready below.";
       status.style.color = '#22C55E';
+      document.getElementById('download-wrap').style.display = 'block';
       document.getElementById('fname').value = '';
       document.getElementById('femail').value = '';
     } else {

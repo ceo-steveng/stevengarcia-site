@@ -154,7 +154,7 @@
     
   }
   .article-header h1 {
-    font-size: clamp(32px, 4vw, 52px);
+    font-size: clamp(36px, 4.5vw, 60px);
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.2;
@@ -320,6 +320,9 @@
     .article-cta { padding: 28px; }
     .related-grid { grid-template-columns: 1fr; }
   }
+
+  :focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; }
+  ::selection { background: var(--crimson); color: var(--white); }
 </style>
 <link rel="alternate" type="application/rss+xml" title="Steven Garcia Blog" href="https://stevengarcia.me/blog/feed.xml">
 <script type="application/ld+json">
