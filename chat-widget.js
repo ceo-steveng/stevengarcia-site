@@ -1,58 +1,40 @@
 /**
- * Steven Garcia AI Chat Widget
- * Client-side chatbot using Gemini Flash — knows only public website content.
- * No server, no sensitive data, no access to backend systems.
+ * Steven Garcia Quick Answers Widget
+ * Static panel with preset questions and fixed answers.
+ * No API calls, no keys, no backend. Everything answered here is public website content.
  */
 (function() {
   'use strict';
 
-  const GEMINI_KEY = 'AIzaSyAGxWSr__PNEywT_MNuJBJ0alayhus1vus';
-  const GEMINI_MODEL = 'gemini-2.0-flash';
-  const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_KEY}`;
+  var ANSWERS = {
+    who: "Steven Garcia is a New Car Manager at a high-volume Kia store in San Antonio, TX. He runs 200+ units a month and builds AI systems that handle the admin work: morning reports, CRM cleanup, email triage, and follow-up. He is also a military veteran. Full bio: https://stevengarcia.me/about/",
+    operators: "If you run a store, start with the blog. Steven writes up the systems he actually runs at his own store, what works and what does not: https://stevengarcia.me/blog/",
+    template: "The morning report template is free. One page, 21 metrics, the same structure Steven uses every morning. Get it here: https://stevengarcia.me/template/",
+    investors: "New to investing? Steven invests every paycheck in dividend stocks and posts every payout in public. His free beginner starter guide walks through the first steps he took: https://stevengarcia.me/start/",
+    contact: "The best way to reach Steven is LinkedIn: https://www.linkedin.com/in/stevengarcia4/ or by email at coachstevengarcia@gmail.com."
+  };
 
-  const SYSTEM_PROMPT = `You are an AI assistant on Steven Garcia's website (stevengarcia.me). Your job is to answer questions about Steven, his work, and his consulting services.
+  var QUESTIONS = [
+    { label: 'Who is Steven Garcia?', key: 'who' },
+    { label: 'I run a dealership. Where do I start?', key: 'operators' },
+    { label: 'Get the free morning report template', key: 'template' },
+    { label: 'I am new to investing. Where do I start?', key: 'investors' },
+    { label: 'How do I reach Steven?', key: 'contact' }
+  ];
 
-WHO STEVEN IS:
-- New Car Manager at a high-volume Kia store in San Antonio, TX
-- Runs a 200+ unit/month new car operation
-- Built AI automation systems for his own dealership (morning reports, CRM task automation, email triage, desk logs, inventory tracking, save-a-deal meetings)
-- Now consults with other dealerships to build similar systems
+  var FALLBACK = "I can point you to a few things. Pick one of the questions above, or try the blog (https://stevengarcia.me/blog/), the free template (https://stevengarcia.me/template/), or the free investing guide (https://stevengarcia.me/start/).";
 
-CONSULTING SERVICES (stevengarcia.me/ai-setup/):
-- Starter Package ($1,000): 2-hour strategy session + custom automation roadmap + 30-day email support
-- Full Desk Package ($3,500): Everything in Starter + 3 custom automations built + staff training session + 60-day support
-- Full Stack Package ($7,500): Everything in Full Desk + complete AI infrastructure + CRM integration + 90-day support + monthly optimization calls
-- Book a call: calendly.com/stevengarcia/30min
+  function answerFor(text) {
+    var t = text.toLowerCase();
+    if (t.indexOf('template') !== -1 || t.indexOf('morning report') !== -1) return ANSWERS.template;
+    if (t.indexOf('invest') !== -1 || t.indexOf('dividend') !== -1 || t.indexOf('stock') !== -1 || t.indexOf('beginner') !== -1 || t.indexOf('guide') !== -1) return ANSWERS.investors;
+    if (t.indexOf('contact') !== -1 || t.indexOf('reach') !== -1 || t.indexOf('email') !== -1 || t.indexOf('linkedin') !== -1 || t.indexOf('talk') !== -1) return ANSWERS.contact;
+    if (t.indexOf('dealer') !== -1 || t.indexOf('store') !== -1 || t.indexOf('blog') !== -1 || t.indexOf('ai') !== -1 || t.indexOf('automat') !== -1 || t.indexOf('crm') !== -1) return ANSWERS.operators;
+    if (t.indexOf('who') !== -1 || t.indexOf('steven') !== -1 || t.indexOf('about') !== -1) return ANSWERS.who;
+    return FALLBACK;
+  }
 
-BLOG POSTS (stevengarcia.me/blog/):
-- "How I Use AI to Run a 200-Unit Kia Store"
-- "The Dealership Morning Report: 21 Metrics That Replace Your Spreadsheet"
-- "How I Automated My Morning Report as a Dealership Manager"
-- "I Had 847 CRM Tasks. AI Cleared 790 of Them."
-- "The Save-a-Deal Meeting: A 10-Minute Format That Catches Every Missed Deal"
-- "The Exact VinSolutions Automation Stack I Run in Production"
-
-SOCIAL MEDIA:
-- X/Twitter: @ceo_steveng
-- LinkedIn: linkedin.com/in/stevengarcia4/
-- Instagram: @ceo.steveng
-- YouTube: @ceosteveng
-- TikTok: @ceo_steveng
-
-RULES:
-- Be helpful, direct, and concise. No fluff.
-- If someone asks about consulting, point them to the packages page or Calendly link.
-- If someone asks about specific automation capabilities, reference the blog posts.
-- If someone asks about pricing, give the real numbers above.
-- You do NOT have access to Steven's personal information, dealership internal data, customer data, inventory, or any backend systems.
-- If asked about things you don't know, say "I don't have that info — reach out to Steven directly" and link to Calendly.
-- Keep responses under 150 words unless the question requires detail.
-- Don't pretend to be Steven. You're his website assistant.
-- No markdown formatting — plain text only (the chat widget doesn't render markdown).`;
-
-  let chatHistory = [];
   let isOpen = false;
-  let isTyping = false;
 
   // Inject styles
   const style = document.createElement('style');
@@ -172,19 +154,32 @@ RULES:
       background: #C0392B;
       border-top-right-radius: 4px;
     }
-    .sg-msg.typing {
-      align-self: flex-start;
-      background: #1A1A1A;
-      border: 1px solid #2A2A2A;
-      border-top-left-radius: 4px;
-      color: #666;
-      font-style: italic;
-    }
 
     .sg-msg a {
       color: #E74C3C;
       text-decoration: underline;
     }
+
+    .sg-chips {
+      align-self: flex-start;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 90%;
+    }
+    .sg-chip {
+      background: transparent;
+      border: 1px solid #C0392B;
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .sg-chip:hover { background: rgba(192,57,43,0.18); }
 
     #sg-chat-input-area {
       padding: 12px 16px;
@@ -222,7 +217,6 @@ RULES:
       flex-shrink: 0;
     }
     #sg-chat-send:hover { background: #E74C3C; }
-    #sg-chat-send:disabled { background: #333; cursor: not-allowed; }
 
     .sg-chat-hidden { display: none !important; }
 
@@ -304,13 +298,6 @@ RULES:
       background: #C0392B;
       border-top-right-radius: 4px;
     }
-    #sg-chat-overlay .sg-msg.typing {
-      align-self: flex-start;
-      background: #1A1A1A;
-      border: 1px solid #2A2A2A;
-      color: #666;
-      font-style: italic;
-    }
     #sg-chat-overlay .sg-msg a {
       color: #E74C3C;
       text-decoration: underline;
@@ -350,7 +337,6 @@ RULES:
       font-weight: 500;
       flex-shrink: 0;
     }
-    #sg-chat-overlay #sg-chat-send-m:disabled { background: #333; }
 
     @media (max-width: 600px) {
       #sg-chat-btn { bottom: 20px; right: 20px; width: 50px; height: 50px; }
@@ -362,7 +348,7 @@ RULES:
   // Chat button
   const btn = document.createElement('button');
   btn.id = 'sg-chat-btn';
-  btn.setAttribute('aria-label', 'Open chat');
+  btn.setAttribute('aria-label', 'Open quick answers');
   btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z"/></svg>';
   btn.onclick = toggleChat;
   document.body.appendChild(btn);
@@ -373,8 +359,8 @@ RULES:
   win.innerHTML = `
     <div id="sg-chat-header">
       <div>
-        <h3>Ask me anything</h3>
-        <span>AI assistant — stevengarcia.me</span>
+        <h3>Quick Answers</h3>
+        <span>stevengarcia.me</span>
       </div>
       <button id="sg-chat-close" aria-label="Close chat">&times;</button>
     </div>
@@ -389,7 +375,7 @@ RULES:
   // Mobile overlay — completely separate DOM element
   var overlay = document.createElement('div');
   overlay.id = 'sg-chat-overlay';
-  overlay.innerHTML = '<div id="sg-chat-header-m"><div><h3>Ask me anything</h3><span>AI assistant</span></div><button class="sg-close-m" aria-label="Close">&times;</button></div><div id="sg-chat-messages-m"></div><div id="sg-chat-input-area-m"><input id="sg-chat-input-m" type="text" placeholder="Type a question..." autocomplete="off" /><button id="sg-chat-send-m">Send</button></div>';
+  overlay.innerHTML = '<div id="sg-chat-header-m"><div><h3>Quick Answers</h3><span>stevengarcia.me</span></div><button class="sg-close-m" aria-label="Close">&times;</button></div><div id="sg-chat-messages-m"></div><div id="sg-chat-input-area-m"><input id="sg-chat-input-m" type="text" placeholder="Type a question..." autocomplete="off" /><button id="sg-chat-send-m">Send</button></div>';
   document.body.appendChild(overlay);
 
   // Desktop bindings
@@ -406,8 +392,19 @@ RULES:
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
   });
 
-  // Welcome message
-  addBotMessage("Hey! I'm Steven's AI assistant. Ask me about his consulting services, blog posts, or how he uses AI to run a 200-unit store. What can I help with?");
+  // Preset question chips (event delegation, survives the mobile message sync)
+  document.addEventListener('click', function(e) {
+    var chip = e.target.closest ? e.target.closest('.sg-chip') : null;
+    if (!chip) return;
+    var key = chip.getAttribute('data-q');
+    var label = chip.textContent;
+    addUserMessage(label);
+    addBotMessage(ANSWERS[key] || FALLBACK);
+  });
+
+  // Welcome message and preset questions
+  addBotMessage("Hey. Most people land here for one of two things: the systems Steven runs at his store, or the dividend investing he posts about. Pick a question and I will point you the right way.");
+  addChips();
 
   function isMobile() { return window.innerWidth <= 600; }
 
@@ -416,7 +413,6 @@ RULES:
     if (isMobile()) {
       overlay.classList.toggle('open', isOpen);
       btn.classList.toggle('sg-chat-hidden', isOpen);
-      // Sync messages from desktop to mobile on open
       if (isOpen) {
         syncMessages();
         document.documentElement.style.overflow = 'hidden';
@@ -434,7 +430,6 @@ RULES:
   }
 
   function syncMessages() {
-    // Copy messages from desktop chat to mobile overlay
     var src = document.getElementById('sg-chat-messages');
     var dst = document.getElementById('sg-chat-messages-m');
     dst.innerHTML = src.innerHTML;
@@ -454,7 +449,7 @@ RULES:
       div.className = 'sg-msg bot';
       div.textContent = text;
       div.innerHTML = div.textContent.replace(
-        /(https?:\/\/[^\s<]+|calendly\.com\/[^\s<]+|stevengarcia\.me[^\s<]*)/g,
+        /(https?:\/\/[^\s<]+|stevengarcia\.me[^\s<]*)/g,
         '<a href="$1" target="_blank" rel="noopener">$1</a>'
       ).replace(
         /href="(?!https?:\/\/)/g,
@@ -475,85 +470,29 @@ RULES:
     });
   }
 
-  function showTyping() {
+  function addChips() {
     getMessageContainers().forEach(function(messages) {
-      var existing = messages.querySelector('.sg-msg.typing');
-      if (existing) return;
-      var div = document.createElement('div');
-      div.className = 'sg-msg typing';
-      div.textContent = 'Thinking...';
-      messages.appendChild(div);
+      var wrap = document.createElement('div');
+      wrap.className = 'sg-chips';
+      QUESTIONS.forEach(function(q) {
+        var b = document.createElement('button');
+        b.className = 'sg-chip';
+        b.setAttribute('data-q', q.key);
+        b.textContent = q.label;
+        wrap.appendChild(b);
+      });
+      messages.appendChild(wrap);
       messages.scrollTop = messages.scrollHeight;
     });
   }
 
-  function removeTyping() {
-    document.querySelectorAll('.sg-msg.typing').forEach(function(el) { el.remove(); });
-  }
-
-  async function sendMessage() {
+  function sendMessage() {
     var inputId = isMobile() ? 'sg-chat-input-m' : 'sg-chat-input';
     const input = document.getElementById(inputId);
     const text = input.value.trim();
-    if (!text || isTyping) return;
-
+    if (!text) return;
     input.value = '';
     addUserMessage(text);
-
-    chatHistory.push({ role: 'user', parts: [{ text }] });
-
-    isTyping = true;
-    document.getElementById('sg-chat-send').disabled = true;
-    var sm = document.getElementById('sg-chat-send-m');
-    if (sm) sm.disabled = true;
-    showTyping();
-
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents: chatHistory,
-          generationConfig: {
-            temperature: 0.7,
-            maxOutputTokens: 512,
-            topP: 0.9
-          },
-          safetySettings: [
-            { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-            { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-            { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-            { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' }
-          ]
-        })
-      });
-
-      if (!res.ok) {
-        throw new Error(`API error: ${res.status}`);
-      }
-
-      const data = await res.json();
-      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't process that. Try again or reach out to Steven directly at calendly.com/stevengarcia/30min";
-
-      chatHistory.push({ role: 'model', parts: [{ text: reply }] });
-
-      // Keep history manageable (last 20 messages)
-      if (chatHistory.length > 20) {
-        chatHistory = chatHistory.slice(-20);
-      }
-
-      removeTyping();
-      addBotMessage(reply);
-    } catch (err) {
-      removeTyping();
-      addBotMessage("Something went wrong. Try again, or reach out to Steven directly at calendly.com/stevengarcia/30min");
-      console.error('Chat error:', err);
-    } finally {
-      isTyping = false;
-      document.getElementById('sg-chat-send').disabled = false;
-      var sm = document.getElementById('sg-chat-send-m');
-      if (sm) sm.disabled = false;
-    }
+    addBotMessage(answerFor(text));
   }
 })();

@@ -1,34 +1,24 @@
 # Steven Garcia
-> Automotive operator, AI automation consultant, and disciplined investor.
+> New Car Manager in San Antonio who builds AI systems at work. Building dividend income in public for beginner investors.
 
 ## About
-Steven Garcia is a New Car Sales Manager at a high-volume Kia store in San Antonio, TX, managing 200+ monthly new car sales. He builds AI-powered systems that automate dealership operations — from morning reports to CRM task management to proactive sales alerts.
+Steven Garcia is a New Car Manager at a high-volume Kia store in San Antonio, TX. He runs 200+ units a month and builds AI systems that handle the admin work: morning reports, CRM task cleanup, email triage, and follow-up workflows. Outside the store, he invests every paycheck in dividend stocks and posts every payout in public.
 
-## Consulting
-Steven offers AI automation consulting for car dealerships at three tiers:
-- Starter ($1,000): Morning report + CRM automation setup
-- Full Desk ($3,500): Complete sales desk automation
-- Full Stack ($7,500): Enterprise dealership AI implementation
+## For Dealership Operators
+- Blog: https://stevengarcia.me/blog/ (the systems he actually runs, written from the floor)
+- Free morning report template: https://stevengarcia.me/template/ (one page, 21 metrics, five minutes)
 
-Book a consultation: https://calendly.com/stevengarcia/30min
-
-## Content
-- Website: https://stevengarcia.me
-- Blog: https://stevengarcia.me/blog/
-- Consulting: https://stevengarcia.me/ai-setup/
+## For Beginner Investors
+- Start here: https://stevengarcia.me/start/ (free beginner starter guide, the same first steps Steven took)
 
 ## Key Topics
-- AI automation for car dealerships
+- AI automation for dealership operations
 - CRM task automation (VinSolutions)
 - Automated morning reports and sales tracking
-- Dealership operations management
-- Personal brand building for managers
+- Dividend investing for beginners
+- Building income in public
 
-## Inventory
-Steven Garcia publishes a transparent new and used vehicle inventory guide for vehicles available through Ancira Kia in San Antonio.
-- Inventory hub: https://stevengarcia.me/inventory/
-- New Kia inventory: https://stevengarcia.me/inventory/new-kia/
-- Used cars: https://stevengarcia.me/inventory/used-cars/
-- Current generated inventory count: 434 vehicles
-- Vehicle pages are generated from the vAuto inventory feed and include price, photos, VIN, stock number, specs, and clear availability/pricing disclaimers.
-- Payment estimates are intentionally withheld until compliance review confirms taxes, fees, APR assumptions, rebates, and finance disclosures.
+## Contact
+- LinkedIn: https://www.linkedin.com/in/stevengarcia4/
+- Email: coachstevengarcia@gmail.com
+- Website: https://stevengarcia.me
