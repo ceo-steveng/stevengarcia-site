@@ -336,9 +336,7 @@
     text-align: center;
     max-width: 720px;
     margin: 0 auto;
-  }
-
-  .cta-eyebrow {
+  }  .cta-eyebrow {
     font-family: 'DM Sans', sans-serif;
     font-size: 11px;
     font-weight: 400;
@@ -382,6 +380,32 @@
   }
 
   .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+
+  /* FAQ */
+  .faq-section {
+    border-top: 2px solid var(--crimson);
+    padding: 80px 48px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .faq-section h2 {
+    font-family: 'Barlow Condensed', 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 3vw, 40px);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+
+  .faq-item { padding: 24px 0; border-bottom: 1px solid var(--border); }
+  .faq-item:first-of-type { padding-top: 0; }
+
+  .faq-q { font-size: 16px; font-weight: 500; color: var(--white); margin-bottom: 8px; }
+
+  .faq-a { font-size: 14px; color: var(--body); line-height: 1.7; }
 
   /* FOOTER */
   footer {
@@ -449,6 +473,7 @@
     .template-hero { padding: 64px 24px 48px; }
     .what-section { padding: 48px 24px; }
     .form-section { padding: 48px 24px; }
+    .faq-section { padding: 48px 24px; }
     .cta-section { padding: 48px 24px; }
     footer { flex-direction: column; gap: 20px; text-align: center; }
   }
@@ -517,6 +542,27 @@
   </div>
 </div>
 
+<!-- FAQ -->
+<div class="faq-section">
+  <h2>Questions</h2>
+  <div class="faq-item">
+    <p class="faq-q">What is the morning report template?</p>
+    <p class="faq-a">It is the one page layout I use to run my store every morning. Twenty one metrics in three columns: MTD performance, daily activity, and inventory flags. It replaces the spreadsheet most managers rebuild by hand every day.</p>
+  </div>
+  <div class="faq-item">
+    <p class="faq-q">How do I get the template?</p>
+    <p class="faq-a">Put your name and email in the form above and the download opens right here on this page. No waiting on an email and no drip sequence. The file is a PDF you can print out or fill in.</p>
+  </div>
+  <div class="faq-item">
+    <p class="faq-q">What does it cost?</p>
+    <p class="faq-a">Nothing. It is free.</p>
+  </div>
+  <div class="faq-item">
+    <p class="faq-q">Who is it for?</p>
+    <p class="faq-a">New car managers, used car managers, and GSMs who start the day pulling numbers out of five different systems. If your morning report lives in a spreadsheet you rebuild daily, this was built for you.</p>
+  </div>
+</div>
+
 <!-- FOOTER -->
 <footer>
   <a href="/" class="footer-logo">Steven<span>.</span>Garcia</a>
@@ -573,6 +619,47 @@ function submitTemplate(e) {
     status.textContent = "Something went wrong. Try again.";
     status.style.color = '#FF4444';
   });
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the morning report template?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the one page layout I use to run my store every morning. Twenty one metrics in three columns: MTD performance, daily activity, and inventory flags. It replaces the spreadsheet most managers rebuild by hand every day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get the template?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Put your name and email in the form above and the download opens right here on this page. No waiting on an email and no drip sequence. The file is a PDF you can print out or fill in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing. It is free."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is it for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "New car managers, used car managers, and GSMs who start the day pulling numbers out of five different systems. If your morning report lives in a spreadsheet you rebuild daily, this was built for you."
+      }
+    }
+  ]
 }
 </script>
 

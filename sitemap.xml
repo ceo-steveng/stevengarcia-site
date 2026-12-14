@@ -22,9 +22,15 @@
   </url>
   <url>
     <loc>https://stevengarcia.me/blog/</loc>
-    <lastmod>2026-05-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://stevengarcia.me/blog/how-to-start-dividend-investing/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://stevengarcia.me/blog/ai-wont-fix-broken-sales-process/</loc>
