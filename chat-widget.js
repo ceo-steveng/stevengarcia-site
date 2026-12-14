@@ -24,11 +24,6 @@ CONSULTING SERVICES (stevengarcia.me/ai-setup/):
 - Full Stack Package ($7,500): Everything in Full Desk + complete AI infrastructure + CRM integration + 90-day support + monthly optimization calls
 - Book a call: calendly.com/stevengarcia/30min
 
-THE DEALERSHIP PLAYBOOK ($297):
-- 37-page PDF, 12 chapters covering dealership operations and AI adoption
-- Available at stevengarcia.me/playbook/
-- Includes coaching upsell ($500 for 1-on-1 coaching call)
-
 BLOG POSTS (stevengarcia.me/blog/):
 - "How I Use AI to Run a 200-Unit Kia Store"
 - "The Dealership Morning Report: 21 Metrics That Replace Your Spreadsheet"
@@ -412,7 +407,7 @@ RULES:
   });
 
   // Welcome message
-  addBotMessage("Hey! I'm Steven's AI assistant. Ask me about his consulting services, the dealership playbook, blog posts, or how he uses AI to run a 200-unit store. What can I help with?");
+  addBotMessage("Hey! I'm Steven's AI assistant. Ask me about his consulting services, blog posts, or how he uses AI to run a 200-unit store. What can I help with?");
 
   function isMobile() { return window.innerWidth <= 600; }
 

@@ -15,7 +15,6 @@ Book a consultation: https://calendly.com/stevengarcia/30min
 ## Content
 - Website: https://stevengarcia.me
 - Blog: https://stevengarcia.me/blog/
-- Playbook: https://stevengarcia.me/playbook
 - Consulting: https://stevengarcia.me/ai-setup/
 
 ## Key Topics
