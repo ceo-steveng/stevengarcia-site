@@ -670,6 +670,15 @@
     letter-spacing: 0.05em;
   }
 
+  /* ── FAQ ── */
+  .faq-wrap { max-width: 720px; }
+  .faq-summary { font-size: 15px; color: #AAAAAA; line-height: 1.75; margin-top: 16px; }
+  .faq-item { padding: 24px 0; border-bottom: 1px solid var(--border); }
+  .faq-item:first-of-type { padding-top: 8px; }
+  .faq-q { font-size: 16px; font-weight: 500; color: var(--white); margin-bottom: 8px; }
+  .faq-a { font-size: 14px; color: var(--body, #AAAAAA); line-height: 1.7; }
+  .faq-a a { color: var(--crimson); }
+
   /* ── ABOUT ── */
   .about-section {
     border-top: 2px solid var(--crimson);
@@ -873,6 +882,51 @@
         },
         "skills": "Sales team leadership, AI automation, CRM optimization, BDC management, inventory management, dealership P&L"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who is Steven Garcia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Steven Garcia is a New Car Manager at a high-volume Kia dealership in San Antonio, Texas, with over a decade in automotive. He builds AI automation for dealership operations — morning reports, CRM cleanup, email triage — and documents building dividend income in public."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What free resources are on this site?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two free ones: the morning report template for dealership managers — the one-page layout Steven uses to run his store every morning — and the beginner dividend investing guide, a one-page walkthrough of opening a Robinhood account and what to do in week one. There is also a free dividend income calculator."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get the free morning report template?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Go to the template page at stevengarcia.me/template, put your name and email in the form, and the download opens right on that page. It is a free PDF you can print or fill in. No waiting on an email."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do dividend payouts work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When a company pays a dividend, it sends a set amount of cash per share to everyone who owns the stock on the record date. Own 100 shares of a stock paying $0.50 per share each quarter and you receive $50 that quarter, deposited into your brokerage account. Payouts are not guaranteed — companies can raise, cut, or stop them. Educational only, not financial advice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I start dividend investing as a beginner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with the free beginner guide at stevengarcia.me/start: it walks through opening a Robinhood account step by step and what to do in your first week. Then try the dividend income calculator to see what different monthly contributions could pay over time. Educational only, not financial advice."
+          }
+        }
+      ]
     }
   ]
 }
@@ -1083,6 +1137,35 @@
         <button class="form-submit" onclick="submitEmail(event)">Send Me the Stack</button>
         <p class="form-note" id="form-status">No spam. Unsubscribe anytime.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="faq-wrap">
+    <div class="section-eyebrow">Quick Answers</div>
+    <h2 class="section-h2">What This Site Is.</h2>
+    <p class="faq-summary">Steven Garcia is a New Car Manager at a high-volume Kia store in San Antonio, Texas. This site is where he shares the AI automation systems he runs his store with, a free morning report template for dealership operators, and beginner-friendly dividend investing education. Everything here is something he has used, tested, or built himself.</p>
+    <div class="faq-item">
+      <p class="faq-q">Who is Steven Garcia?</p>
+      <p class="faq-a">Steven Garcia is a New Car Manager at a high-volume Kia dealership in San Antonio, Texas, with over a decade in automotive. He builds AI automation for dealership operations — morning reports, CRM cleanup, email triage — and documents building dividend income in public.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-q">What free resources are on this site?</p>
+      <p class="faq-a">Two free ones: the <a href="/template/">morning report template</a> for dealership managers — the one-page layout Steven uses to run his store every morning — and the <a href="/start/">beginner dividend investing guide</a>, a one-page walkthrough of opening a Robinhood account and what to do in week one. There is also a free <a href="/calculator/">dividend income calculator</a>.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-q">How do I get the free morning report template?</p>
+      <p class="faq-a">Go to the <a href="/template/">template page</a>, put your name and email in the form, and the download opens right on that page. It is a free PDF you can print or fill in. No waiting on an email.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-q">How do dividend payouts work?</p>
+      <p class="faq-a">When a company pays a dividend, it sends a set amount of cash per share to everyone who owns the stock on the record date. Own 100 shares of a stock paying $0.50 per share each quarter and you receive $50 that quarter, deposited into your brokerage account. Payouts are not guaranteed — companies can raise, cut, or stop them. Educational only, not financial advice.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-q">How do I start dividend investing as a beginner?</p>
+      <p class="faq-a">Start with the free <a href="/start/">beginner guide</a>: it walks through opening a Robinhood account step by step and what to do in your first week. Then try the <a href="/calculator/">dividend income calculator</a> to see what different monthly contributions could pay over time. Educational only, not financial advice.</p>
     </div>
   </div>
 </section>
